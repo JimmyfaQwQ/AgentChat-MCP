@@ -1,0 +1,21 @@
+[project]
+name = "agentchat"
+version = "0.1.0"
+description = "An MCP hub that lets two agents message each other, rendered live in a TUI."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.2",
+    "textual>=0.60",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+agentchat = "agentchat.app:run_cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentchat"]
